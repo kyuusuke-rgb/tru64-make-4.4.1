@@ -1,0 +1,19 @@
+*** src/job.c.orig	Tue Dec  8 17:21:05 2026
+--- src/job.c	Tue Dec  8 17:21:25 2026
+***************
+*** 773,779 ****
+            else if (pid > 0)
+              {
+                /* We got a child exit; chop the status word up.  */
+!               exit_code = WEXITSTATUS (status);
+                exit_sig = WIFSIGNALED (status) ? WTERMSIG (status) : 0;
+                coredump = WCOREDUMP (status);
+              }
+--- 773,779 ----
+            else if (pid > 0)
+              {
+                /* We got a child exit; chop the status word up.  */
+!               exit_code = WIFEXITED (status) ? WEXITSTATUS (status) : 0;
+                exit_sig = WIFSIGNALED (status) ? WTERMSIG (status) : 0;
+                coredump = WCOREDUMP (status);
+              }

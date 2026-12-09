@@ -1,0 +1,19 @@
+*** tests/scripts/features/load.orig	Tue Dec  8 17:21:52 2026
+--- tests/scripts/features/load	Tue Dec  8 17:22:18 2026
+***************
+*** 54,60 ****
+  
+  my $cppflags = get_config('CPPFLAGS') . ($srcdir ? " -I$srcdir/src" : '');
+  my $cflags = get_config('CFLAGS') . ' -fPIC';
+! my $ldflags = get_config('LDFLAGS') . ' -shared';
+  my $sobuild = "$cc $cppflags $cflags $ldflags -o testload.so testload.c";
+  
+  my $clog = `$sobuild 2>&1`;
+--- 54,60 ----
+  
+  my $cppflags = get_config('CPPFLAGS') . ($srcdir ? " -I$srcdir/src" : '');
+  my $cflags = get_config('CFLAGS') . ' -fPIC';
+! my $ldflags = get_config('LDFLAGS') . ' -shared -Wl,-expect_unresolved,gmk_eval';
+  my $sobuild = "$cc $cppflags $cflags $ldflags -o testload.so testload.c";
+  
+  my $clog = `$sobuild 2>&1`;

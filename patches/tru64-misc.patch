@@ -1,0 +1,19 @@
+*** src/misc.c.orig	Mon Dec  7 23:39:35 2026
+--- src/misc.c	Mon Dec  7 23:39:51 2026
+***************
+*** 915,921 ****
+  }
+  #endif
+  
+! #if !HAVE_STRTOLL
+  # undef UNSIGNED
+  # undef USE_NUMBER_GROUPING
+  # undef USE_WIDE_CHAR
+--- 915,921 ----
+  }
+  #endif
+  
+! #if !HAVE_STRTOLL && !defined(__osf__)
+  # undef UNSIGNED
+  # undef USE_NUMBER_GROUPING
+  # undef USE_WIDE_CHAR

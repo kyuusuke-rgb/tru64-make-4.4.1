@@ -1,0 +1,73 @@
+*** src/misc.c.orig	Mon Dec  7 23:39:35 2026
+--- src/misc.c	Mon Dec  7 23:39:51 2026
+***************
+*** 915,921 ****
+  }
+  #endif
+  
+! #if !HAVE_STRTOLL
+  # undef UNSIGNED
+  # undef USE_NUMBER_GROUPING
+  # undef USE_WIDE_CHAR
+--- 915,921 ----
+  }
+  #endif
+  
+! #if !HAVE_STRTOLL && !defined(__osf__)
+  # undef UNSIGNED
+  # undef USE_NUMBER_GROUPING
+  # undef USE_WIDE_CHAR
+*** src/function.c.orig	Mon Dec  7 23:39:35 2026
+--- src/function.c	Mon Dec  7 23:40:39 2026
+***************
+*** 779,785 ****
+--- 779,789 ----
+      OS (fatal, *expanding_var, _("%s: empty value"), msg);
+  
+    errno = 0;
++ #ifdef __osf__
++   num = strtol (beg, &endp, 10);
++ #else
+    num = strtoll (beg, &endp, 10);
++ #endif
+    if (errno == ERANGE)
+      OSS (fatal, *expanding_var, _("%s: '%s' out of range"), msg, s);
+    else if (endp == beg || endp <= end)
+*** src/job.c.orig	Tue Dec  8 17:21:05 2026
+--- src/job.c	Tue Dec  8 17:21:25 2026
+***************
+*** 773,779 ****
+            else if (pid > 0)
+              {
+                /* We got a child exit; chop the status word up.  */
+!               exit_code = WEXITSTATUS (status);
+                exit_sig = WIFSIGNALED (status) ? WTERMSIG (status) : 0;
+                coredump = WCOREDUMP (status);
+              }
+--- 773,779 ----
+            else if (pid > 0)
+              {
+                /* We got a child exit; chop the status word up.  */
+!               exit_code = WIFEXITED (status) ? WEXITSTATUS (status) : 0;
+                exit_sig = WIFSIGNALED (status) ? WTERMSIG (status) : 0;
+                coredump = WCOREDUMP (status);
+              }
+*** tests/scripts/features/load.orig	Tue Dec  8 17:21:52 2026
+--- tests/scripts/features/load	Tue Dec  8 17:22:18 2026
+***************
+*** 54,60 ****
+  
+  my $cppflags = get_config('CPPFLAGS') . ($srcdir ? " -I$srcdir/src" : '');
+  my $cflags = get_config('CFLAGS') . ' -fPIC';
+! my $ldflags = get_config('LDFLAGS') . ' -shared';
+  my $sobuild = "$cc $cppflags $cflags $ldflags -o testload.so testload.c";
+  
+  my $clog = `$sobuild 2>&1`;
+--- 54,60 ----
+  
+  my $cppflags = get_config('CPPFLAGS') . ($srcdir ? " -I$srcdir/src" : '');
+  my $cflags = get_config('CFLAGS') . ' -fPIC';
+! my $ldflags = get_config('LDFLAGS') . ' -shared -Wl,-expect_unresolved,gmk_eval';
+  my $sobuild = "$cc $cppflags $cflags $ldflags -o testload.so testload.c";
+  
+  my $clog = `$sobuild 2>&1`;

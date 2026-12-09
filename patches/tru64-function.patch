@@ -1,0 +1,16 @@
+*** src/function.c.orig	Mon Dec  7 23:39:35 2026
+--- src/function.c	Mon Dec  7 23:40:39 2026
+***************
+*** 779,785 ****
+--- 779,789 ----
+      OS (fatal, *expanding_var, _("%s: empty value"), msg);
+  
+    errno = 0;
++ #ifdef __osf__
++   num = strtol (beg, &endp, 10);
++ #else
+    num = strtoll (beg, &endp, 10);
++ #endif
+    if (errno == ERANGE)
+      OSS (fatal, *expanding_var, _("%s: '%s' out of range"), msg, s);
+    else if (endp == beg || endp <= end)
